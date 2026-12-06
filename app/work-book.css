@@ -1,0 +1,1002 @@
+/* ================================================================== */
+/* Selected work — pinned 3D book                                      */
+/* ================================================================== */
+
+.work-book {
+  --book-inset-x: 1.2%;
+  --book-inset-y: 1.8%;
+  --book-shadow: rgba(0, 0, 0, 0.62);
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(2.4rem, 4.8vw, 4.2rem);
+  isolation: isolate;
+}
+
+.work-book__stage {
+  position: relative;
+  width: 100%;
+  height: clamp(31rem, calc(100svh - 9rem), 50rem);
+  overflow: hidden;
+  perspective: 1600px;
+  perspective-origin: 52% 46%;
+}
+
+.work-book__scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+/* Open book underneath the leaves ---------------------------------- */
+
+.work-book__spread {
+  position: absolute;
+  inset: var(--book-inset-y) var(--book-inset-x);
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  transform: translateZ(-8px);
+  transform-style: preserve-3d;
+}
+
+.work-book__cover,
+.work-book__endpaper {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 2.6rem);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  background:
+    radial-gradient(
+      ellipse 70% 46% at 18% 88%,
+      rgba(200, 29, 58, 0.09),
+      transparent 62%
+    ),
+    linear-gradient(158deg, rgba(21, 24, 32, 0.92), rgba(7, 8, 10, 0.98));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.015);
+}
+
+.work-book__cover {
+  border-right: 0;
+  box-shadow:
+    inset -34px 0 54px -34px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.015);
+}
+
+.work-book__endpaper {
+  justify-content: flex-end;
+  border-left: 0;
+  box-shadow:
+    inset 34px 0 54px -34px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.015);
+}
+
+.work-book__cover::before,
+.work-book__endpaper::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0.34;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse at 50% 55%, black, transparent 76%);
+}
+
+.work-book__cover-kicker,
+.work-book__cover-meta,
+.work-book__cover-hint,
+.work-book__endpaper-index,
+.work-book__endpaper-mark {
+  position: relative;
+  z-index: 1;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.work-book__cover-kicker {
+  color: #79818e;
+}
+
+.work-book__cover-title {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  color: #f0f1f4;
+  font-family: var(--font-aeruno), var(--display);
+  font-size: clamp(2.15rem, 4.2vw, 4.4rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.work-book__cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 1.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #666e7a;
+}
+
+.work-book__cover-meta span:first-child {
+  color: var(--red-hot);
+}
+
+.work-book__cover-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.7rem;
+  color: #9aa2ae;
+}
+
+.work-book__cover-arrow {
+  position: relative;
+  display: inline-block;
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--red-hot), rgba(229, 72, 77, 0));
+}
+
+.work-book__cover-arrow::after {
+  position: absolute;
+  top: -2px;
+  right: 0;
+  width: 5px;
+  height: 5px;
+  content: "";
+  transform: rotate(45deg);
+  border-top: 1px solid var(--red-hot);
+  border-right: 1px solid var(--red-hot);
+}
+
+.work-book__endpaper-index {
+  color: var(--red-hot);
+}
+
+.work-book__endpaper-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 20rem;
+  margin-top: 0.9rem;
+  color: #858d9a;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.work-book__endpaper-mark {
+  margin-top: 1.4rem;
+  color: #4f5763;
+}
+
+/* Binding ---------------------------------------------------------- */
+
+.work-book__spine {
+  position: absolute;
+  top: var(--book-inset-y);
+  bottom: var(--book-inset-y);
+  left: 50%;
+  z-index: 6;
+  width: clamp(14px, 1.5vw, 24px);
+  pointer-events: none;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0),
+      rgba(0, 0, 0, 0.24) 16%,
+      rgba(0, 0, 0, 0.68) 44%,
+      rgba(0, 0, 0, 0.84) 50%,
+      rgba(0, 0, 0, 0.68) 56%,
+      rgba(0, 0, 0, 0.24) 84%,
+      rgba(0, 0, 0, 0)
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 48px,
+      rgba(255, 255, 255, 0.07) 48px 49px,
+      transparent 49px 96px
+    );
+}
+
+.work-book__spine::before {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  content: "";
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(229, 72, 77, 0.55) 18%,
+    rgba(229, 72, 77, 0.16) 78%,
+    transparent
+  );
+}
+
+/* Leaves ----------------------------------------------------------- */
+
+.work-book__pages {
+  position: absolute;
+  top: var(--book-inset-y);
+  right: var(--book-inset-x);
+  bottom: var(--book-inset-y);
+  left: 50%;
+  z-index: 2;
+  transform-style: preserve-3d;
+}
+
+.work-page {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.work-page.is-active {
+  pointer-events: auto;
+}
+
+.work-page__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background:
+    radial-gradient(
+      ellipse 78% 46% at 100% 0%,
+      rgba(229, 72, 77, 0.055),
+      transparent 62%
+    ),
+    linear-gradient(160deg, rgba(18, 20, 26, 0.99), rgba(7, 8, 10, 0.995));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 30px 64px var(--book-shadow);
+}
+
+.work-page__face--front {
+  transform: translateZ(0.8px);
+}
+
+.work-page__face--back {
+  transform: rotateY(180deg) translateZ(0.8px);
+  background:
+    radial-gradient(
+      ellipse 70% 46% at 0% 100%,
+      rgba(229, 72, 77, 0.07),
+      transparent 62%
+    ),
+    linear-gradient(200deg, rgba(19, 21, 28, 0.99), rgba(7, 8, 10, 0.995));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 30px 64px var(--book-shadow);
+}
+
+/* Page-edge strata: a few hairlines and a soft drop make each leaf read as
+   a sheet of paper instead of a flat plane. */
+.work-page__edge {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  box-shadow:
+    inset -1px 0 rgba(255, 255, 255, 0.055),
+    1px 1px 0 rgba(255, 255, 255, 0.04),
+    2px 2px 0 rgba(255, 255, 255, 0.022),
+    3px 3px 0 rgba(0, 0, 0, 0.45),
+    5px 5px 0 rgba(0, 0, 0, 0.3),
+    8px 9px 18px rgba(0, 0, 0, 0.36);
+}
+
+.work-page__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.82),
+      rgba(0, 0, 0, 0.12) 24%,
+      transparent 52%,
+      rgba(0, 0, 0, 0.16) 84%,
+      rgba(0, 0, 0, 0.38)
+    ),
+    radial-gradient(
+      ellipse 70% 80% at 0% 50%,
+      rgba(0, 0, 0, 0.4),
+      transparent 65%
+    );
+}
+
+.work-page__shade--back {
+  background:
+    linear-gradient(
+      270deg,
+      rgba(0, 0, 0, 0.82),
+      rgba(0, 0, 0, 0.12) 24%,
+      transparent 52%,
+      rgba(0, 0, 0, 0.16) 84%,
+      rgba(0, 0, 0, 0.38)
+    ),
+    radial-gradient(
+      ellipse 70% 80% at 100% 50%,
+      rgba(0, 0, 0, 0.4),
+      transparent 65%
+    );
+}
+
+/* Front cover ------------------------------------------------------ */
+
+.work-page--cover {
+  z-index: 60;
+}
+
+.work-page--cover .work-page__face {
+  border-radius: 4px 12px 12px 4px;
+}
+
+.work-cover__front {
+  display: flex;
+  background: #07080a;
+}
+
+/* The artwork is a portrait book cover; fit the whole cover on the page and
+   let a blurred copy fill the leftover page width instead of cropping it. */
+.work-cover__backdrop {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.6;
+  filter: blur(26px) saturate(0.8) brightness(0.5);
+  transform: scale(1.16);
+  user-select: none;
+}
+
+.work-cover__image {
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+}
+
+/* Spine crease and edge falloff over the artwork. */
+.work-page__face.work-cover__front::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 10%),
+    linear-gradient(270deg, rgba(0, 0, 0, 0.3), transparent 7%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.22), transparent 12%);
+}
+
+.work-page__face--back.work-cover__back {
+  background:
+    radial-gradient(
+      ellipse 70% 46% at 18% 88%,
+      rgba(200, 29, 58, 0.09),
+      transparent 62%
+    ),
+    linear-gradient(158deg, #151820, #07080a);
+}
+
+.work-cover__inside {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  padding: clamp(1.3rem, 3vw, 2.6rem);
+}
+
+.work-cover__inside-kicker,
+.work-cover__inside-meta {
+  position: relative;
+  z-index: 1;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.work-cover__inside-kicker {
+  color: var(--red-hot);
+}
+
+.work-cover__inside-title {
+  position: relative;
+  z-index: 1;
+  color: #f0f1f4;
+  font-family: var(--font-aeruno), var(--display);
+  font-size: clamp(2.15rem, 4.2vw, 4.4rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.work-cover__inside-meta {
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #666e7a;
+}
+
+/* Closed-book staging: before the ScrollTrigger takes over, keep the
+   cover centred over the page stack so only the cover is visible. */
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  .work-book__scene {
+    transform: translateX(-25%);
+  }
+
+  .work-book__cover {
+    visibility: hidden;
+  }
+
+  .work-book__progress {
+    opacity: 0;
+  }
+}
+
+.work-page__folio {
+  position: absolute;
+  top: 50%;
+  right: 0.55rem;
+  z-index: 10;
+  color: rgba(255, 255, 255, 0.32);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.26em;
+  pointer-events: none;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+}
+
+/* The card becomes the recto face --------------------------------- */
+
+.work-page .project-card {
+  height: 100%;
+  grid-column: auto;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: none;
+}
+
+.work-page .project-card:hover {
+  translate: 0 !important;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.work-page .project-card__top {
+  padding: 0.7rem 1rem;
+  font-size: 0.66rem;
+}
+
+.work-page .project-card__visual {
+  min-height: clamp(9rem, 19vh, 12.5rem);
+}
+
+.work-page .project-card--featured .project-card__visual {
+  min-height: clamp(9.5rem, 21vh, 14rem);
+}
+
+.work-page .viz,
+.work-page .project-card--featured .viz {
+  min-height: inherit;
+  padding: 0.9rem;
+}
+
+.work-page .project-card__content {
+  padding: 0.95rem 1.6rem 1.05rem 1.05rem;
+}
+
+.work-page .project-card__title {
+  font-size: clamp(1.05rem, 1.45vw, 1.42rem);
+}
+
+.work-page .project-card--featured .project-card__title {
+  font-size: clamp(1.3rem, 1.95vw, 1.85rem);
+}
+
+.work-page .project-card__summary {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.work-page .project-card__details {
+  font-size: 0.84rem;
+  line-height: 1.56;
+}
+
+.work-page .project-card__footer {
+  padding-top: 0.85rem;
+}
+
+/* Verso ------------------------------------------------------------ */
+
+.work-verso {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(1.3rem, 2.7vw, 2.5rem);
+  background:
+    radial-gradient(
+      ellipse 60% 50% at 92% 12%,
+      rgba(229, 72, 77, 0.08),
+      transparent 60%
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent 40%);
+}
+
+.work-verso::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0.4;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(ellipse at 50% 45%, black, transparent 78%);
+}
+
+.work-verso__index {
+  position: absolute;
+  top: 0.15rem;
+  right: 1.1rem;
+  color: transparent;
+  font-family: var(--font-aeruno), var(--display);
+  font-size: clamp(4rem, 8vw, 7.5rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  opacity: 0.65;
+  -webkit-text-stroke: 1px rgba(229, 72, 77, 0.34);
+}
+
+.work-verso__kicker {
+  position: relative;
+  z-index: 1;
+  color: var(--red-hot);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.work-verso__title {
+  position: relative;
+  z-index: 1;
+  max-width: 82%;
+  margin-top: 1rem;
+  color: #f3f4f6;
+  font-family: var(--font-aeruno), var(--display);
+  font-size: clamp(1.65rem, 2.8vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.99;
+}
+
+.work-verso__copy {
+  position: relative;
+  z-index: 1;
+  max-width: 33rem;
+  margin-top: 1.1rem;
+  color: #a7aeb9;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.work-verso__stack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding: 1.15rem 0 0;
+  list-style: none;
+}
+
+.work-verso__stack li {
+  padding: 0.24rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  color: #b8bec7;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+}
+
+.work-verso__footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.work-verso__footer span {
+  color: #5f6774;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.work-verso__footer strong {
+  color: var(--ash);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+/* Progress --------------------------------------------------------- */
+
+.work-book__progress {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-top: clamp(0.75rem, 1.6vh, 1.2rem);
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--mono);
+}
+
+.work-book__count {
+  color: #6f7784;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.work-book__count b {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.work-book__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.work-book__dot {
+  position: relative;
+  width: clamp(18px, 2vw, 30px);
+  height: 3px;
+  padding: 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.work-book__dot::after {
+  position: absolute;
+  inset: -9px -4px;
+  content: "";
+}
+
+.work-book__dot:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.work-book__dot.is-active {
+  background: var(--red-hot);
+  box-shadow: 0 0 14px rgba(229, 72, 77, 0.48);
+}
+
+.work-book__dot:focus-visible {
+  outline: 1px solid var(--red-hot);
+  outline-offset: 5px;
+}
+
+.work-book__caption {
+  min-width: 0;
+  justify-self: end;
+  overflow: hidden;
+  color: #7c8491;
+  font-size: 0.67rem;
+  letter-spacing: 0.1em;
+  text-align: right;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.work-book__caption b {
+  color: #c6ccd5;
+  font-weight: 400;
+}
+
+/* ================================================================== */
+/* Responsive                                                         */
+/* ================================================================== */
+
+@media (max-width: 1180px) {
+  .work-book {
+    --book-inset-x: 0.9%;
+    --book-inset-y: 1.4%;
+  }
+
+  .work-page .project-card__details {
+    display: none;
+  }
+
+  .work-page .project-card__summary {
+    font-size: 0.82rem;
+  }
+
+  .work-verso__title {
+    max-width: 92%;
+    font-size: clamp(1.45rem, 2.5vw, 2.2rem);
+  }
+
+  .work-verso__copy {
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .work-book__stage {
+    height: clamp(30rem, calc(100svh - 8.4rem), 46rem);
+  }
+
+  .work-book__cover-title {
+    font-size: clamp(1.85rem, 4vw, 3rem);
+  }
+
+  .work-book__cover-meta,
+  .work-book__cover-hint {
+    font-size: 0.6rem;
+  }
+
+  .work-page .project-card__visual {
+    min-height: clamp(8rem, 16vh, 10.5rem);
+  }
+
+  .work-page .project-card--featured .project-card__visual {
+    min-height: clamp(8.5rem, 17vh, 11rem);
+  }
+
+  .work-page .project-card__content {
+    padding: 0.85rem 1.35rem 0.9rem 0.9rem;
+  }
+
+  .work-page .project-card__summary {
+    font-size: 0.78rem;
+    line-height: 1.52;
+  }
+
+  .work-page .tag {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.38rem;
+  }
+
+  .work-page .project-card__links {
+    gap: 0.55rem;
+  }
+
+  .work-page .project-link {
+    font-size: 0.68rem;
+  }
+
+  .work-book__caption {
+    display: none;
+  }
+
+  .work-verso__copy {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+  }
+}
+
+@media (min-width: 769px) and (max-height: 820px) {
+  .work-page .project-card__visual {
+    min-height: 7.8rem;
+  }
+
+  .work-page .project-card--featured .project-card__visual {
+    min-height: 8.2rem;
+  }
+
+  .work-page .project-card__details {
+    display: none;
+  }
+
+  .work-page .project-card__summary {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .work-page .tag {
+    font-size: 0.64rem;
+  }
+
+  .work-page .project-card__footer {
+    padding-top: 0.65rem;
+  }
+
+  .work-verso__copy {
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .work-verso__title {
+    font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+  }
+}
+
+/* Flat reading mode: narrow screens and reduced motion -------------- */
+
+@media (max-width: 768px) {
+  .work-book {
+    margin-top: clamp(1.8rem, 5vw, 2.4rem);
+  }
+
+  .work-book__stage {
+    height: auto;
+    perspective: none;
+  }
+
+  .work-book__scene {
+    position: static;
+  }
+
+  .work-book__spread,
+  .work-book__spine,
+  .work-book__progress {
+    display: none;
+  }
+
+  .work-book__pages {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    transform: none;
+  }
+
+  .work-page {
+    position: relative;
+    inset: auto;
+    z-index: auto !important;
+    transform: none !important;
+    pointer-events: auto;
+  }
+
+  .work-page__face--front {
+    position: relative;
+    inset: auto;
+    transform: none;
+  }
+
+  .work-page__face--back {
+    display: none;
+  }
+
+  .work-page__edge,
+  .work-page__folio,
+  .work-page--cover {
+    display: none;
+  }
+
+  .work-page .project-card {
+    height: auto;
+  }
+
+  .work-page .project-card__content {
+    padding: 1rem;
+  }
+
+  .work-page .project-card__visual {
+    min-height: 205px;
+  }
+
+  .work-page .project-card--featured .project-card__visual {
+    min-height: 250px;
+  }
+
+  .work-page .project-card__details {
+    display: block;
+  }
+
+  .work-page .project-card__summary {
+    font-size: 0.9rem;
+  }
+
+  .work-page .project-card__title {
+    font-size: clamp(1.15rem, 1.55vw, 1.48rem);
+  }
+
+  .work-page .project-card--featured .project-card__title {
+    font-size: clamp(1.45rem, 2.2vw, 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-book__stage {
+    height: auto;
+    perspective: none;
+  }
+
+  .work-book__scene {
+    position: static;
+  }
+
+  .work-book__spread,
+  .work-book__spine,
+  .work-book__progress {
+    display: none;
+  }
+
+  .work-book__pages {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
+    gap: 14px;
+    transform: none;
+  }
+
+  .work-page {
+    position: relative;
+    inset: auto;
+    z-index: auto !important;
+    transform: none !important;
+    pointer-events: auto;
+  }
+
+  .work-page__face--front {
+    position: relative;
+    inset: auto;
+    transform: none;
+  }
+
+  .work-page__face--back {
+    display: none;
+  }
+
+  .work-page__edge,
+  .work-page__folio,
+  .work-page--cover {
+    display: none;
+  }
+
+  .work-page .project-card {
+    height: auto;
+  }
+
+  .work-page .project-card__details {
+    display: block;
+  }
+}

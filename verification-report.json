@@ -1,0 +1,311 @@
+{
+  "results": [
+    {
+      "name": "HTTP document responds 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Smoky preloader appears with a progress counter",
+      "pass": true,
+      "detail": "phase=loading counter=081 bar=matrix(0.811855, 0, 0, 1, 0, 0)"
+    },
+    {
+      "name": "Intro gate locks page scroll while open",
+      "pass": true,
+      "detail": "locked=true"
+    },
+    {
+      "name": "Welcome gate shows role-selection copy",
+      "pass": true,
+      "detail": "Hii, I'm Bharat / Who wants to see my profile?"
+    },
+    {
+      "name": "Three role cards render: Recruiter / Developer / Client",
+      "pass": true,
+      "detail": "recruiter | developer | client"
+    },
+    {
+      "name": "Three.js intro canvas initialises behind the gate",
+      "pass": true,
+      "detail": "progress=100% canvas=true"
+    },
+    {
+      "name": "Role gate itself has no horizontal overflow",
+      "pass": true,
+      "detail": "1440px viewport"
+    },
+    {
+      "name": "Recruiter choice reveals portfolio with role highlights",
+      "pass": true,
+      "detail": "role=recruiter sections=capabilities,trajectory,contact navDots=3 badge=\"Recruiter viewExperience + role fit\""
+    },
+    {
+      "name": "GSAP ScrollTriggers initialise once after the gate",
+      "pass": true,
+      "detail": "triggers=30"
+    },
+    {
+      "name": "Navbar role switcher re-targets the highlighted sections",
+      "pass": true,
+      "detail": "role=developer switcher=Developer sections=approach,work,capabilities"
+    },
+    {
+      "name": "Hero identity renders",
+      "pass": true,
+      "detail": "BHARAT ."
+    },
+    {
+      "name": "Hero copy title stays contained in its column",
+      "pass": true,
+      "detail": "copy=44–460 title=44–408"
+    },
+    {
+      "name": "Availability + role badge stay inside the copy column",
+      "pass": true,
+      "detail": "availability=44–268 badgeBottom=479 introTop=494"
+    },
+    {
+      "name": "Giant PORTFOLIO backdrop word renders in cherry red",
+      "pass": true,
+      "detail": "word=\"PORTFOLIO\" color=rgb(200, 29, 58) size=360px width=2215px"
+    },
+    {
+      "name": "Backdrop word sits behind the editorial copy",
+      "pass": true,
+      "detail": "layers=2<5"
+    },
+    {
+      "name": "Hero composition fits the first desktop viewport",
+      "pass": true,
+      "detail": "heroHeight=900 viewport=900"
+    },
+    {
+      "name": "Five featured projects render",
+      "pass": true,
+      "detail": "5 cards: AI Email Automation System | Config Monitoring System | Multi-Agent AI & Workflow Pipelines | Clip Forge Studio & Voice AI Tools | ML & Full-Stack Systems"
+    },
+    {
+      "name": "Tech stack renders 18 badges",
+      "pass": true,
+      "detail": "18 stack badges"
+    },
+    {
+      "name": "Profile links point to LinkedIn + GitHub",
+      "pass": true,
+      "detail": "linkedin=13 github=17"
+    },
+    {
+      "name": "Hero GLSL pixel field compiles and renders",
+      "pass": true,
+      "detail": "state=live api=webgl2 size=1440x900"
+    },
+    {
+      "name": "Hero pixel shader reports no WebGL errors",
+      "pass": true,
+      "detail": "getError=0 version=WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    {
+      "name": "Hero background image loads and covers viewport",
+      "pass": true,
+      "detail": "url(\"http://localhost:3001/images/hero-section-background.jpg\") size=cover"
+    },
+    {
+      "name": "Site-wide background layer is unchanged",
+      "pass": true,
+      "detail": "url(\"http://localhost:3001/images/backgrounds/background.jpg\") size=cover"
+    },
+    {
+      "name": "Hero section renders no portrait images",
+      "pass": true,
+      "detail": "hero <img>=0 portrait assets=0"
+    },
+    {
+      "name": "Shader render loop advances",
+      "pass": true,
+      "detail": "44 → 51"
+    },
+    {
+      "name": "Pointer coordinates drive the hero pixel field",
+      "pass": true,
+      "detail": "uHover=0.998 pointer=0.504,0.507"
+    },
+    {
+      "name": "Multi-depth parallax moves with scroll",
+      "pass": true,
+      "detail": "8 layers changed / 8 distinct matrices"
+    },
+    {
+      "name": "Scroll progress + Lenis window scroll active",
+      "pass": true,
+      "detail": "scrollY=1500 transform=matrix(0.2142, 0, 0, 1, 0, 0)"
+    },
+    {
+      "name": "Every in-page nav anchor resolves",
+      "pass": true,
+      "detail": "#content:ok #top:ok #approach:ok #work:ok #capabilities:ok #trajectory:ok #contact:ok"
+    },
+    {
+      "name": "No horizontal overflow at 1440px",
+      "pass": true,
+      "detail": "scrollWidth=1440 innerWidth=1440"
+    },
+    {
+      "name": "No hydration errors in console",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "name": "No WebGL / GLSL console errors",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "name": "ScrollTrigger count is stable (no StrictMode duplicates)",
+      "pass": true,
+      "detail": "30 → 30"
+    },
+    {
+      "name": "No page-level runtime exceptions",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "name": "No failed requests or 4xx/5xx assets",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "name": "No horizontal overflow at 1280px",
+      "pass": true,
+      "detail": "scrollWidth=1280 body=1280 innerWidth=1280"
+    },
+    {
+      "name": "No horizontal overflow at 1024px",
+      "pass": true,
+      "detail": "scrollWidth=1024 body=1024 innerWidth=1024"
+    },
+    {
+      "name": "No horizontal overflow at 768px",
+      "pass": true,
+      "detail": "scrollWidth=768 body=768 innerWidth=768"
+    },
+    {
+      "name": "No horizontal overflow at 390px",
+      "pass": true,
+      "detail": "scrollWidth=390 body=390 innerWidth=390"
+    },
+    {
+      "name": "Mobile gate fits and chooses a role",
+      "pass": true,
+      "detail": "overflow=true cards=3"
+    },
+    {
+      "name": "Mobile reports coarse pointer",
+      "pass": true,
+      "detail": "coarse=true maxTouchPoints=1"
+    },
+    {
+      "name": "Touch devices skip the hero pixel field",
+      "pass": true,
+      "detail": "fieldState=none display=none"
+    },
+    {
+      "name": "Mobile hero renders no portrait images",
+      "pass": true,
+      "detail": "hero <img>=0"
+    },
+    {
+      "name": "Mobile has no horizontal overflow",
+      "pass": true,
+      "detail": "390px viewport"
+    },
+    {
+      "name": "Mobile navigation opens and locks scroll",
+      "pass": true,
+      "detail": "aria-hidden=false bodyOverflow=hidden"
+    },
+    {
+      "name": "Mobile console clean",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "name": "Reduced-motion gate still offers the role choice",
+      "pass": true,
+      "detail": "cards=recruiter | developer | client"
+    },
+    {
+      "name": "Reduced motion disables the hero pixel field",
+      "pass": true,
+      "detail": "fieldState=none display=none"
+    },
+    {
+      "name": "Reduced motion skips the intro WebGL layer",
+      "pass": true,
+      "detail": "gateGone=true introCanvas=false role=client"
+    },
+    {
+      "name": "Reduced motion keeps the hero background image",
+      "pass": true,
+      "detail": "url(\"http://localhost:3001/images/hero-section-background.jpg\") heroImages=0"
+    },
+    {
+      "name": "Reduced motion keeps the site background layer",
+      "pass": true,
+      "detail": "static image background"
+    },
+    {
+      "name": "Reduced motion layout has no overflow",
+      "pass": true,
+      "detail": "1440px viewport"
+    }
+  ],
+  "diagnostics": {
+    "consoleErrors": [],
+    "consoleWarnings": [
+      "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+      "[.WebGL-0x3d0c01327e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x3d0c01327e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x3d0c01327e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x3d0c01327e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "pageErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  "glInfo": {
+    "field": {
+      "width": 1440,
+      "height": 900,
+      "state": "live",
+      "api": "webgl2",
+      "frame": 43,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "errorNow": 0
+    },
+    "heroBackground": {
+      "image": "url(\"http://localhost:3001/images/hero-section-background.jpg\")",
+      "size": "cover",
+      "loaded": true
+    },
+    "siteBackground": {
+      "image": "url(\"http://localhost:3001/images/backgrounds/background.jpg\")",
+      "size": "cover"
+    },
+    "heroImages": 0,
+    "bharatResources": 0,
+    "canvasCount": 1
+  },
+  "reducedInfo": {
+    "role": "client",
+    "introCanvas": false,
+    "gateGone": true,
+    "fieldState": null,
+    "pixelsDisplay": "none",
+    "heroImages": 0,
+    "heroBackground": "url(\"http://localhost:3001/images/hero-section-background.jpg\")",
+    "siteBackground": "url(\"http://localhost:3001/images/backgrounds/background.jpg\")",
+    "overflow": true
+  }
+}

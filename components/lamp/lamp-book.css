@@ -1,0 +1,56 @@
+/* Book colours. Use these variables inside your book pages. */
+.lamp-book {
+  --book-bg: #0c0d11;
+  --book-surface: #121318;
+  --book-fg: #f4f4f5;
+  --book-body: #c4c7ce;
+  --book-muted: #7c808a;
+  --book-line: rgba(255, 255, 255, 0.09);
+  --book-accent: #e11d48;
+  --book-glow: rgba(225, 29, 72, 0.14);
+
+  display: grid;
+  grid-template-columns: clamp(190px, 17vw, 300px) minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  width: 100%;
+}
+
+.lamp-book[data-lamp="on"] {
+  --book-bg: #fbf7ee;
+  --book-surface: #fffdf8;
+  --book-fg: #17181c;
+  --book-body: #3f434c;
+  --book-muted: #6b6f78;
+  --book-line: rgba(23, 24, 28, 0.13);
+  --book-accent: #be123c;
+  --book-glow: rgba(255, 176, 80, 0.22);
+}
+
+.lamp-book__lamp { position: relative; z-index: 5; pointer-events: none; text-align: center; }
+.lamp-book__stage { min-width: 0; }
+
+.dome-pendant { display: block; width: 100%; height: auto; overflow: visible; user-select: none; -webkit-user-select: none; }
+.dome-pendant__hit { fill: transparent; pointer-events: all; cursor: grab; }
+.dome-pendant__hit:active { cursor: grabbing; }
+.dome-pendant__hit:focus-visible { outline: 2px solid var(--book-accent); outline-offset: 2px; }
+
+.lamp-book__hint {
+  margin: -90px 0 0;
+  font: 500 11px/1 ui-monospace, monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+@media (max-width: 1023px) {
+  .lamp-book { grid-template-columns: minmax(0, 1fr); }
+  .lamp-book__lamp { width: min(240px, 70%); margin-inline: auto; }
+}
+
+/* Light spreads from the bulb. Scoped so other view transitions are untouched. */
+html.lamp-vt::view-transition { pointer-events: none; }
+html.lamp-vt::view-transition-old(root),
+html.lamp-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.lamp-vt-off::view-transition-old(root) { z-index: 2; }
+html.lamp-vt-off::view-transition-new(root) { z-index: 1; }

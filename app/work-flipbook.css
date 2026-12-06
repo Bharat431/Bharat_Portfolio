@@ -1,0 +1,579 @@
+/* ================================================================== */
+/* Selected work — StPageFlip magazine                                 */
+/* ================================================================== */
+
+/* The sticky track needs an unclipped vertical ancestor. `clip` on the
+   inline axis does not create a scroll container, so sticky still pins to
+   the viewport while the decorative glow/ghost layers stay inside it. */
+.section--work {
+  --work-bg: #212d40;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-top: clamp(0.5rem, 1vw, 1rem);
+  background-color: var(--work-bg);
+  transition: background-color 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+/* The lamp spills onto the room, not just the book. */
+.section--work:has(.lamp-book[data-lamp="on"]) {
+  --work-bg: #f2e5d2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section--work {
+    transition: none;
+  }
+}
+
+.work-flipbook-track {
+  position: relative;
+  width: 100%;
+  height: 400vh;
+  margin-top: 0.5rem;
+}
+
+.work-flipbook-sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  height: 100svh;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  padding: 80px 0 0.75rem;
+}
+
+.work-flipbook-layout {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 1.2vh, 1rem);
+  width: 100%;
+  min-height: 0;
+}
+
+.work-flipbook-aside {
+  width: 100%;
+  min-width: 0;
+}
+
+.work-flipbook-main {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.45rem, 1.1vh, 0.9rem);
+}
+
+.work-flipbook-stage {
+  position: relative;
+  /* Keep the book at its previous size and let the lamp take the extra
+     column to its left. The clamp mirrors the lamp column's own width. */
+  width: min(
+    100%,
+    1700px,
+    calc((100svh - 14rem) * 1.7 + clamp(190px, 17vw, 308px))
+  );
+  min-height: 0;
+  margin-inline: auto;
+}
+
+.work-flipbook-progress {
+  width: min(100%, 900px);
+  flex: 0 0 auto;
+  margin-top: 0;
+  padding-top: 0.65rem;
+}
+
+/* Page shells ------------------------------------------------------ */
+
+.flip-page {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--book-line);
+  background:
+    radial-gradient(
+      ellipse 84% 54% at 100% 0%,
+      var(--book-glow),
+      transparent 62%
+    ),
+    var(--book-bg);
+  color: var(--book-body);
+}
+
+.flip-page-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+/* Center crease: each side fades toward the binding. */
+.spine-crease-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  width: clamp(38px, 8%, 64px);
+  pointer-events: none;
+}
+
+.flip-page--left .spine-crease-shadow {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.78),
+    rgba(0, 0, 0, 0.28) 34%,
+    transparent
+  );
+}
+
+.flip-page--right .spine-crease-shadow {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.78),
+    rgba(0, 0, 0, 0.28) 34%,
+    transparent
+  );
+}
+
+.flip-page--cover .spine-crease-shadow {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.7),
+    rgba(0, 0, 0, 0.2) 42%,
+    transparent
+  );
+}
+
+/* Cover ------------------------------------------------------------ */
+
+.flip-page--cover {
+  background: #07080a;
+}
+
+.flip-cover {
+  position: absolute;
+  inset: 0;
+}
+
+.flip-cover__backdrop {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.65;
+  filter: blur(30px) saturate(0.8) brightness(0.34);
+  transform: scale(1.18);
+}
+
+.flip-cover__image {
+  object-fit: contain;
+  object-position: center;
+}
+
+.flip-cover::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.58), transparent 12%),
+    linear-gradient(270deg, rgba(0, 0, 0, 0.26), transparent 9%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.68), transparent 24%);
+}
+
+.flip-cover__meta {
+  position: absolute;
+  right: clamp(0.8rem, 2vw, 1.4rem);
+  bottom: clamp(0.8rem, 2vw, 1.4rem);
+  left: clamp(0.8rem, 2vw, 1.4rem);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: rgba(240, 242, 246, 0.72);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.flip-cover__meta span:last-child {
+  color: rgba(240, 242, 246, 0.45);
+  text-align: right;
+}
+
+/* Page paper ------------------------------------------------------- */
+
+.flip-page__body {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(1.15rem, 2.1vw, 2.1rem);
+}
+
+.flip-page__body::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0.38;
+  background-image:
+    linear-gradient(var(--book-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--book-line) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(ellipse at 50% 45%, black, transparent 80%);
+}
+
+.flip-page__body--left {
+  background:
+    radial-gradient(
+      ellipse 70% 52% at 0% 100%,
+      var(--book-glow),
+      transparent 64%
+    ),
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--book-surface) 70%, transparent),
+      transparent 60%
+    );
+}
+
+.flip-page__body--right {
+  padding: clamp(1rem, 1.7vw, 1.65rem);
+  background:
+    radial-gradient(
+      ellipse 64% 58% at 92% 8%,
+      var(--book-glow),
+      transparent 64%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--book-surface) 55%, transparent),
+      transparent 42%
+    );
+}
+
+.flip-page__eyebrow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--book-line);
+  color: var(--book-muted);
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.flip-page__eyebrow b {
+  color: var(--book-accent);
+  font-weight: 400;
+}
+
+.flip-page__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  padding-top: clamp(0.9rem, 2.2vh, 1.6rem);
+}
+
+.flip-page__category {
+  color: var(--book-accent);
+  font-family: var(--mono);
+  font-size: clamp(0.6rem, 0.82vw, 0.7rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.flip-page__title {
+  max-width: 95%;
+  margin-top: 0.65rem;
+  color: var(--book-fg);
+  font-family: var(--font-chakra-petch), var(--display);
+  font-size: clamp(1.45rem, 2.4vw, 2.45rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+}
+
+.flip-page__title a {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.38rem;
+  color: inherit;
+}
+
+.flip-page__title svg {
+  flex: 0 0 auto;
+  margin-top: 0.3em;
+  color: var(--book-accent);
+}
+
+.flip-page__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 0.95rem;
+  color: var(--book-body);
+  font-size: clamp(0.76rem, 0.94vw, 0.92rem);
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.flip-page__details {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 0.75rem;
+  color: var(--book-muted);
+  font-size: clamp(0.7rem, 0.84vw, 0.83rem);
+  line-height: 1.58;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.flip-page__tags {
+  margin-top: clamp(0.8rem, 1.8vh, 1.2rem);
+}
+
+.flip-page__tags .tag {
+  font-size: 0.66rem;
+}
+
+.flip-page__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--book-line);
+}
+
+.flip-page__folio {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0.9rem;
+  color: var(--book-muted);
+  opacity: 0.7;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.24em;
+  pointer-events: none;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+}
+
+/* Architecture side ------------------------------------------------ */
+
+.flip-page__visual {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.8rem;
+}
+
+.flip-page__visual .viz,
+.flip-page__visual .viz--outreach {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+}
+
+.flip-page__visual .viz-window,
+.flip-page__visual .terminal,
+.flip-page__visual .agent-window,
+.flip-page__visual .clip-window,
+.flip-page__visual .predict-window {
+  max-width: 100%;
+}
+
+.flip-page__visual-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--book-line);
+  color: var(--book-muted);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.flip-page__visual-foot strong {
+  color: var(--book-fg);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+/* Shared card atoms inherit the section's dark palette; re-tint the copies
+   that live inside the book so they follow the lamp. */
+.flip-page .tag {
+  border-color: var(--book-line);
+  background: color-mix(in srgb, var(--book-surface) 72%, transparent);
+  color: var(--book-body);
+}
+
+.flip-page .project-card__metric span {
+  color: var(--book-muted);
+}
+
+.flip-page .project-card__metric strong {
+  color: var(--book-fg);
+}
+
+.flip-page .project-link {
+  color: var(--book-muted);
+}
+
+.flip-page .project-link:hover {
+  color: var(--book-fg);
+}
+
+.flip-page .project-link--accent {
+  color: var(--book-accent);
+}
+
+.flip-page .project-link--accent:hover {
+  color: var(--book-accent);
+}
+
+/* Stacked fallback ------------------------------------------------- */
+
+.work-flipbook-fallback {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
+  gap: 14px;
+  margin-top: clamp(2rem, 4vw, 3.2rem);
+}
+
+.work-flipbook-fallback__aside {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.work-flipbook-fallback .project-card {
+  height: 100%;
+  grid-column: auto;
+}
+
+/* Responsive adjustments ------------------------------------------- */
+
+/* 900–1023px still runs the flip book, so the lamp must stay beside it
+   instead of stacking above and pushing the pinned book out of the viewport. */
+@media (min-width: 900px) and (max-width: 1023px) {
+  .work-flipbook-stage .lamp-book {
+    grid-template-columns: minmax(128px, 20vw) minmax(0, 1fr);
+  }
+
+  .work-flipbook-stage .lamp-book__lamp {
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .work-flipbook-stage .lamp-book__hint {
+    margin-top: -52px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 1180px) {
+  .flip-page__title {
+    font-size: clamp(1.35rem, 2.3vw, 2.15rem);
+  }
+
+  .flip-page__details {
+    -webkit-line-clamp: 4;
+  }
+
+  .flip-page__tags .tag {
+    font-size: 0.62rem;
+  }
+}
+
+@media (min-width: 900px) and (max-height: 780px) {
+  .flip-page__details {
+    display: none;
+  }
+
+  .flip-page__summary {
+    -webkit-line-clamp: 3;
+  }
+
+  .flip-page__title {
+    font-size: clamp(1.3rem, 2vw, 1.9rem);
+  }
+
+  .flip-page__body {
+    padding: 1rem 1.2rem;
+  }
+
+  .flip-page__eyebrow {
+    font-size: 0.58rem;
+  }
+}
+
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  .work-flipbook-track {
+    height: auto;
+  }
+
+  .work-flipbook-sticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding: 0;
+    background: none;
+  }
+}
+
+/* Dynamic-import placeholder ---------------------------------------- */
+
+.work-flipbook-skeleton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  margin-top: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    radial-gradient(
+      ellipse 54% 42% at 50% 58%,
+      rgba(225, 29, 72, 0.055),
+      transparent 70%
+    ),
+    #07080a;
+  color: #7a7a86;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#07080a"/>
+  <path d="M10 10h12v3h-9v9h-3z" fill="#e11d48"/>
+  <path d="M54 54H42v-3h9v-9h3z" fill="#e11d48"/>
+  <text x="32" y="40" font-family="ui-monospace, monospace" font-size="22" font-weight="700" fill="#f3f4f6" text-anchor="middle" letter-spacing="-1">BM</text>
+  <circle cx="48" cy="19" r="2" fill="#e11d48"/>
+</svg>

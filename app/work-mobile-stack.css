@@ -1,0 +1,244 @@
+/* ------------------------------------------------------------------ */
+/* Mobile sticky stacking cards (< 768px only)                         */
+/*                                                                    */
+/* Desktop (>= 768px), including the reduced-motion flipbook           */
+/* fallback, never sees these layout rules. The whole block is inside  */
+/* a max-width media query and uses its own `work-mobile-*` namespace. */
+/* ------------------------------------------------------------------ */
+
+.work-mobile-stack {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .work-mobile-stack {
+    display: block;
+    margin-top: clamp(1.5rem, 4vw, 2.25rem);
+  }
+
+  /* The mobile stack replaces the stacked ProjectCard fallback on phones. */
+  .work-flipbook-fallback--stacked {
+    display: none;
+  }
+
+  .work-mobile-stack__aside {
+    margin-bottom: 1.25rem;
+  }
+
+  .work-mobile-stack__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* An in-flow spacer (not padding) extends the sticky container itself, so
+     the final card can actually settle at its sticky offset while the
+     previous cards remain stacked above it. */
+  .work-mobile-stack__cards::after {
+    display: block;
+    height: clamp(5rem, 30vh, 14rem);
+    content: "";
+  }
+
+  .work-mobile-card {
+    position: sticky;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    background:
+      radial-gradient(
+        ellipse 80% 50% at 100% 0%,
+        rgba(229, 72, 77, 0.08),
+        transparent 62%
+      ),
+      linear-gradient(165deg, #111216 0%, #0c0d10 100%);
+    box-shadow:
+      0 -1px 0 rgba(255, 255, 255, 0.04) inset,
+      0 20px 44px rgba(0, 0, 0, 0.5);
+  }
+
+  .work-mobile-card::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 34%;
+    height: 1px;
+    content: "";
+    background: linear-gradient(90deg, #e5484d, transparent);
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  .work-mobile-card--featured {
+    border-color: rgba(229, 72, 77, 0.28);
+  }
+
+  .work-mobile-card--featured::before {
+    width: 52%;
+    opacity: 1;
+  }
+
+  .work-mobile-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.72rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    color: #9aa2ae;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .work-mobile-card__index b {
+    color: #e5484d;
+    font-weight: 400;
+  }
+
+  .work-mobile-card__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #b8bec7;
+    text-align: right;
+  }
+
+  .work-mobile-card__status-dot {
+    width: 3px;
+    height: 3px;
+    flex: 0 0 auto;
+    border-radius: 99px;
+    background: #e5484d;
+  }
+
+  .work-mobile-card__body {
+    padding: 0.95rem 1rem 1.05rem;
+  }
+
+  .work-mobile-card__category {
+    color: #e5484d;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .work-mobile-card__title {
+    margin-top: 0.45rem;
+    color: #fff;
+    font-family: var(--font-chakra-petch), var(--sans);
+    font-size: clamp(1.12rem, 5.2vw, 1.42rem);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    line-height: 1.16;
+  }
+
+  .work-mobile-card__title a {
+    display: inline;
+    background-image: linear-gradient(#e5484d, #e5484d);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition:
+      color 0.3s ease,
+      background-size 0.4s var(--ease-out);
+  }
+
+  .work-mobile-card__title a:hover {
+    background-size: 100% 1px;
+  }
+
+  .work-mobile-card__title-arrow {
+    display: inline-block;
+    margin-left: 0.28rem;
+    color: #5a616d;
+    vertical-align: 0.08em;
+  }
+
+  .work-mobile-card__summary {
+    margin-top: 0.55rem;
+    color: #c2c8d2;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    /* Keep the card compact enough to finish stacking on small screens. */
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .work-mobile-card__tags {
+    gap: 0.3rem;
+    margin-top: 0.7rem;
+  }
+
+  .work-mobile-card__tags .tag {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.65rem;
+  }
+
+  .work-mobile-card__footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .work-mobile-card__metric {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .work-mobile-card__metric span {
+    color: #5c6370;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .work-mobile-card__metric strong {
+    color: var(--ash);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+
+  .work-mobile-card__footer .project-card__links {
+    justify-content: flex-end;
+    gap: 0.65rem;
+  }
+
+  .work-mobile-card__footer .project-link {
+    font-size: 0.66rem;
+  }
+
+  .work-mobile-card__footer .project-link--accent {
+    color: #e5484d;
+  }
+
+  .work-mobile-card__footer .project-link--accent:hover {
+    color: #ff5a76;
+  }
+}
+
+/* Very short phones: trim the card further so the stack still settles. */
+@media (max-width: 767px) and (max-height: 640px) {
+  .work-mobile-card__summary {
+    -webkit-line-clamp: 2;
+  }
+
+  .work-mobile-card__body {
+    padding: 0.8rem 0.9rem 0.9rem;
+  }
+}
