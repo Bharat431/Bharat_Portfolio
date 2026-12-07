@@ -9,6 +9,7 @@ import "./work-book.css";
 import "./work-flipbook.css";
 import "./work-mobile-stack.css";
 
+import { ObsidianWidow } from "@/components/effects/obsidian-widow";
 import { ScrollChoreography } from "@/components/effects/scroll-choreography";
 import { ExperienceGate } from "@/components/intro/experience-gate";
 import { Nav } from "@/components/layout/nav";
@@ -54,6 +55,13 @@ const chakraPetch = localFont({
   ],
   variable: "--font-chakra-petch",
   display: "swap",
+});
+
+const alvera = localFont({
+  src: "./fonts/AlveraDEMO-RegularSquare.ttf",
+  variable: "--font-alvera",
+  display: "swap",
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -116,7 +124,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${nevera.variable} ${aeruno.variable} ${avendisk.variable} ${glitchGoblin.variable} ${oxanium.variable} ${chakraPetch.variable} intro-locked`}
+      className={`${nevera.variable} ${aeruno.variable} ${avendisk.variable} ${glitchGoblin.variable} ${oxanium.variable} ${chakraPetch.variable} ${alvera.variable} intro-locked`}
     >
       <body>
         <a href="#content" className="skip-link">
@@ -135,6 +143,7 @@ export default function RootLayout({
             <ExperienceGate />
           </SmoothScroll>
         </RoleProvider>
+        <ObsidianWidow />
       </body>
     </html>
   );

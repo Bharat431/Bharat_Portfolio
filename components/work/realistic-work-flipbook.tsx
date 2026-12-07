@@ -144,7 +144,6 @@ export function RealisticWorkFlipbook({
     );
 
     const state = flip.getState();
-    // eslint-disable-next-line no-console
     console.log(
       "[book] sync",
       JSON.stringify({
@@ -166,7 +165,6 @@ export function RealisticWorkFlipbook({
 
     appliedSpreadRef.current = spread;
     const targetPage = spread === 0 ? 0 : spread * 2 - 1;
-    // eslint-disable-next-line no-console
     console.log("[book] flip ->", targetPage, "spread", spread);
     flip.flip(targetPage, progress > 0.5 ? "bottom" : "top");
   }, [totalStates]);
@@ -215,7 +213,6 @@ export function RealisticWorkFlipbook({
     (event: { data: number | string }) => {
       const page = typeof event.data === "number" ? event.data : 0;
       const spread = page <= 0 ? 0 : Math.ceil(page / 2);
-      // eslint-disable-next-line no-console
       console.log("[book] onFlip page", page, "spread", spread);
 
       appliedSpreadRef.current = spread;

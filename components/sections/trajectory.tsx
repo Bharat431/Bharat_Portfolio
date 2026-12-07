@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, Linkedin } from "lucide-react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { useRole } from "@/components/providers/role-context";
 import { profile, trajectory } from "@/lib/data";
@@ -40,7 +39,18 @@ export function Trajectory() {
     ).matches;
     if (prefersReduced) return;
 
-    gsap.registerPlugin(ScrollTrigger);
+    // Keep the iris centred on the section heading instead of the section
+    // midpoint. On phones the section is ~2x the viewport tall, so a 50%/50%
+    // origin put the expanding circle entirely below the fold.
+    const portalOrigin = Math.round(
+      Math.min(140, Math.max(104, window.innerHeight * 0.14)),
+    );
+    const irisAt = (radius: string) =>
+      `circle(${radius} at 50% ${portalOrigin}px)`;
+    // Keep the ring and the clip on the exact same origin even when the
+    // mobile browser's `innerHeight` and CSS `vh` disagree.
+    section.style.setProperty("--portal-origin", `${portalOrigin}px`);
+    const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
     const ctx = gsap.context(() => {
       // Continuous rotation for the orbiting crimson particles.
@@ -73,163 +83,141 @@ export function Trajectory() {
       );
       observer.observe(section);
 
-      const setHiddenState = () => {
-        gsap.set(portalMaskRef.current, {
-          clipPath: "circle(0% at 50% 50%)",
-          webkitClipPath: "circle(0% at 50% 50%)",
-        });
-        // Black page underneath: the circle opens out of this surface.
-        gsap.set(portalBackdropRef.current, { autoAlpha: 1 });
-        gsap.set(irisOverlayRef.current, { autoAlpha: 0 });
-        gsap.set(irisRingRef.current, { scale: 0.08, autoAlpha: 1 });
-        gsap.set(".section-heading__title", { x: -48, autoAlpha: 0 });
-        gsap.set(".section-heading__meta", { y: -32, autoAlpha: 0 });
-        gsap.set(".section-heading__copy", { y: -32, autoAlpha: 0 });
-        gsap.set(".journey-row", { y: 36, autoAlpha: 0 });
-        gsap.set(".journey-aside > *", { x: 48, autoAlpha: 0 });
-      };
-
-      const setVisibleState = () => {
-        gsap.set(portalMaskRef.current, { clearProps: "clipPath,webkitClipPath" });
-        gsap.set(portalBackdropRef.current, { autoAlpha: 0 });
-        gsap.set(irisOverlayRef.current, { autoAlpha: 0 });
-        gsap.set(irisRingRef.current, { scale: 0.08, autoAlpha: 1 });
-        gsap.set(
-          [
-            ".section-heading__title",
-            ".section-heading__meta",
-            ".section-heading__copy",
-            ".journey-row",
-            ".journey-aside > *",
-          ],
-          { clearProps: "x,y,opacity,visibility,transform" },
-        );
-      };
-
-      // Master portal + multi-directional entrance timeline.
-      const tl = gsap.timeline({
-        paused: true,
-        onComplete: () => {
-          gsap.set(irisOverlayRef.current, { autoAlpha: 0 });
-          gsap.set(portalBackdropRef.current, { autoAlpha: 0 });
-          gsap.set(portalMaskRef.current, { clearProps: "clipPath,webkitClipPath" });
-        },
+      // Hidden start. The reveal is scrubbed by the section's live viewport
+      // position, so it always plays on screen even when lazy content above
+      // the section shifts the layout after the page has mounted.
+      gsap.set(portalMaskRef.current, {
+        clipPath: irisAt("0%"),
+        webkitClipPath: irisAt("0%"),
       });
+      gsap.set(portalBackdropRef.current, { autoAlpha: 1 });
+      gsap.set(irisOverlayRef.current, { autoAlpha: 0 });
+      gsap.set(irisRingRef.current, { scale: 0.08, autoAlpha: 1 });
+      gsap.set(".section-heading__title", { x: -48, autoAlpha: 0 });
+      gsap.set(".section-heading__meta", { y: -32, autoAlpha: 0 });
+      gsap.set(".section-heading__copy", { y: -32, autoAlpha: 0 });
+      gsap.set(".journey-row", { y: 36, autoAlpha: 0 });
+      gsap.set(".journey-aside > *", { x: 48, autoAlpha: 0 });
 
-      // 1. Portal iris opens while the glowing ring + particles expand in sync.
-      tl.set(irisOverlayRef.current, { autoAlpha: 1 })
-        .to(portalMaskRef.current, {
-          clipPath: "circle(160% at 50% 50%)",
-          webkitClipPath: "circle(160% at 50% 50%)",
-          duration: 1.35,
-          ease: "power3.inOut",
-        })
+      // Portal: the black surface irises open while the ring expands.
+      const portalTl = gsap.timeline({ paused: true });
+      portalTl
+        .set(irisOverlayRef.current, { autoAlpha: 1 }, 0)
+        .to(
+          portalMaskRef.current,
+          {
+            clipPath: irisAt("160%"),
+            webkitClipPath: irisAt("160%"),
+            duration: 1,
+            ease: "power2.inOut",
+          },
+          0,
+        )
         .to(
           portalBackdropRef.current,
-          { autoAlpha: 0, duration: 1.35, ease: "power3.inOut" },
-          "<",
+          { autoAlpha: 0, duration: 1, ease: "power2.inOut" },
+          0,
         )
         .to(
           irisRingRef.current,
-          { scale: 4.4, duration: 1.35, ease: "power3.inOut" },
-          "<",
+          { scale: 4.4, duration: 1, ease: "power2.inOut" },
+          0,
         )
         .to(
           irisRingRef.current,
-          { autoAlpha: 0, duration: 0.45, ease: "power2.out" },
-          "-=0.45",
-        )
-        // 2. Heading/title from left.
-        .to(
-          ".section-heading__title",
-          { x: 0, autoAlpha: 1, duration: 0.72, ease: "power3.out", clearProps: "transform,opacity,visibility" },
-          "-=0.45",
-        )
-        // 3. Intro/summary from top.
-        .to(
-          ".section-heading__meta, .section-heading__copy",
-          { y: 0, autoAlpha: 1, duration: 0.68, stagger: 0.06, ease: "power3.out", clearProps: "transform,opacity,visibility" },
-          "-=0.58",
-        )
-        // 4. Side cards from right.
-        .to(
-          ".journey-aside > *",
-          { x: 0, autoAlpha: 1, duration: 0.7, stagger: 0.1, ease: "power3.out", clearProps: "transform,opacity,visibility" },
-          "-=0.55",
-        )
-        // 5. Timeline rows from bottom.
-        .to(
-          ".journey-row",
-          { y: 0, autoAlpha: 1, duration: 0.68, stagger: 0.09, ease: "power3.out", clearProps: "transform,opacity,visibility" },
-          "-=0.6",
+          { autoAlpha: 0, duration: 0.3, ease: "power2.out" },
+          0.7,
         );
 
-      const playReveal = () => {
-        tl.pause(0);
-        setHiddenState();
-        tl.play(0);
+      // Heading, aside cards and timeline rows follow the portal.
+      const contentTl = gsap.timeline({ paused: true });
+      contentTl
+        .to(
+          ".section-heading__title",
+          { x: 0, autoAlpha: 1, duration: 0.32, ease: "power3.out" },
+          0,
+        )
+        .to(
+          ".section-heading__meta, .section-heading__copy",
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.3,
+            stagger: 0.04,
+            ease: "power3.out",
+          },
+          0.05,
+        )
+        .to(
+          ".journey-aside > *",
+          {
+            x: 0,
+            autoAlpha: 1,
+            duration: 0.3,
+            stagger: 0.05,
+            ease: "power3.out",
+          },
+          0.04,
+        )
+        .to(
+          ".journey-row",
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.34,
+            stagger: 0.06,
+            ease: "power3.out",
+          },
+          0.14,
+        );
+
+      let portalTarget = 0;
+      let portalShown = 0;
+      let contentTarget = 0;
+      let contentShown = 0;
+
+      const measure = () => {
+        const top = section.getBoundingClientRect().top;
+        const vh = window.innerHeight;
+        // Iris opens from ~65% to ~30% of the viewport height, so the circle
+        // is already on screen while it grows.
+        portalTarget = clamp01((vh * 0.65 - top) / (vh * 0.35));
+        // Content lands while the section settles under the navbar.
+        contentTarget = clamp01((vh * 0.55 - top) / (vh * 0.25));
       };
 
-      const st = ScrollTrigger.create({
-        trigger: section,
-        start: "top 72%",
-        end: "bottom 15%",
-        invalidateOnRefresh: true,
-        onEnter: playReveal,
-        onEnterBack: playReveal,
-        onLeave: () => {
-          tl.pause(0);
-          setVisibleState();
-        },
-        onLeaveBack: () => {
-          tl.pause(0);
-          setVisibleState();
-        },
-      });
-
-      const syncToPosition = () => {
-        const rect = section.getBoundingClientRect();
-        const inView =
-          rect.top < window.innerHeight * 0.72 && rect.bottom > window.innerHeight * 0.15;
-        if (inView) {
-          playReveal();
-        } else {
-          setVisibleState();
+      const tick = () => {
+        portalShown += (portalTarget - portalShown) * 0.2;
+        contentShown += (contentTarget - contentShown) * 0.2;
+        if (Math.abs(portalTarget - portalShown) < 0.0005) {
+          portalShown = portalTarget;
         }
+        if (Math.abs(contentTarget - contentShown) < 0.0005) {
+          contentShown = contentTarget;
+        }
+        portalTl.progress(portalShown);
+        contentTl.progress(contentShown);
       };
 
-      // Refresh after layout settles (seams/fonts above can shift layout).
-      const refresh = () => {
-        ScrollTrigger.refresh();
-        syncToPosition();
-      };
-      const refreshTimer = window.setTimeout(refresh, 400);
-      const refreshTimer2 = window.setTimeout(refresh, 900);
-      window.addEventListener("load", refresh);
-      document.fonts?.ready.then(refresh).catch(() => undefined);
+      measure();
+      portalShown = portalTarget;
+      contentShown = contentTarget;
+      portalTl.progress(portalShown);
+      contentTl.progress(contentShown);
 
-      const handleAboutClick = (event: Event) => {
-        const target = event.target as HTMLElement | null;
-        const anchor = target?.closest?.('a[href="#about"]');
-        if (!anchor) return;
-        window.setTimeout(() => ScrollTrigger.refresh(), 120);
-        window.setTimeout(() => ScrollTrigger.refresh(), 500);
-      };
-      document.addEventListener("click", handleAboutClick);
-
-      // Initial state: visible by default, then play if already in view.
-      setVisibleState();
-      syncToPosition();
+      window.addEventListener("scroll", measure, { passive: true });
+      window.addEventListener("resize", measure);
+      gsap.ticker.add(tick);
 
       return () => {
-        window.clearTimeout(refreshTimer);
-        window.clearTimeout(refreshTimer2);
-        window.removeEventListener("load", refresh);
         observer.disconnect();
-        st.kill();
         marqueeTween.kill();
         orbitTween.kill();
-        document.removeEventListener("click", handleAboutClick);
+        portalTl.kill();
+        contentTl.kill();
+        window.removeEventListener("scroll", measure);
+        window.removeEventListener("resize", measure);
+        gsap.ticker.remove(tick);
       };
     }, sectionRef);
 

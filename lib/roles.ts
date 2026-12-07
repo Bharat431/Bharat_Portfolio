@@ -85,7 +85,7 @@ const engineeringOption = {
     "Experience, AI + full-stack skills, B.Tech background, shipped systems, and the engineering depth behind each build.",
   bullets: ["B.Tech — IT / Computer Engineering", "AI + full-stack delivery", "Open to full-time roles"],
   focusLabel: "Engineering + role fit",
-  focusSections: ["#trajectory", "#capabilities", "#contact"],
+  focusSections: ["#about", "#capabilities", "#contact"],
 } as const;
 
 export const roleOptions: RoleOption[] = [

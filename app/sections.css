@@ -386,12 +386,7 @@
 }
 
 .section__ghost.work-ghost-title {
-  left: 0;
-  right: 0;
-  text-align: center;
-  font-size: clamp(1.4rem, 3.6vw, 3rem);
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(220, 20, 60, 0.28);
+  display: none;
 }
 
 .work-ghost-title__project {
@@ -1710,17 +1705,23 @@
 
 .section.section--trajectory {
   /* Clear breathing room below the floating pill navbar. */
-  padding-top: clamp(7rem, 11vw, 10rem);
+  --about-pad: clamp(7rem, 11vw, 10rem);
+  /* Iris origin, measured from the top of the masked content (heading line). */
+  --portal-origin: clamp(104px, 14vh, 140px);
+  padding-top: var(--about-pad);
 }
 
 .about-portal {
   --portal-size: min(420px, 82vw);
   position: absolute;
-  inset: 0;
+  top: calc(var(--about-pad) + var(--portal-origin));
+  left: 0;
+  right: 0;
   z-index: 30;
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 0;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
@@ -1728,13 +1729,15 @@
 
 .about-portal__ring {
   position: relative;
+  flex: none;
   width: var(--portal-size);
   height: var(--portal-size);
-  border: 2px solid #000000;
+  border: 2px solid var(--red-hot);
   border-radius: 999px;
   box-shadow:
-    0 0 60px rgba(0, 0, 0, 0.85),
-    inset 0 0 40px rgba(0, 0, 0, 0.7);
+    0 0 34px rgba(225, 29, 72, 0.5),
+    0 0 90px rgba(225, 29, 72, 0.28),
+    inset 0 0 40px rgba(225, 29, 72, 0.32);
   will-change: transform, opacity;
 }
 
@@ -1749,10 +1752,10 @@
   top: 50%;
   left: 50%;
   border-radius: 999px;
-  background: #000000;
+  background: var(--red-hot);
   box-shadow:
-    0 0 14px rgba(0, 0, 0, 0.9),
-    0 0 24px rgba(0, 0, 0, 0.75);
+    0 0 12px rgba(225, 29, 72, 0.95),
+    0 0 24px rgba(225, 29, 72, 0.7);
 }
 
 /* Black page surface revealed by the circular portal. */
@@ -1855,6 +1858,13 @@
 
 .section--trajectory .section-heading__title {
   color: #0c0d10;
+}
+
+.section--trajectory .section-heading__title,
+.section--trajectory .journey-row__body h3,
+.section--trajectory .now-card h3,
+.section--trajectory .fact-card strong {
+  font-family: var(--font-alvera), var(--display);
 }
 
 .section--trajectory .section-heading__copy {
@@ -2400,6 +2410,50 @@
   margin-top: clamp(1.8rem, 3.5vw, 2.6rem);
 }
 
+.contact__phone {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.contact__phone .button {
+  flex: 0 1 auto;
+}
+
+.contact__phone-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding-inline: 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-left: 0;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ash);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.35s ease,
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.contact__phone-copy:hover {
+  border-color: rgba(225, 29, 72, 0.5);
+  background: rgba(200, 29, 58, 0.07);
+  color: var(--text);
+}
+
+.contact__phone-copy[data-copied="true"] {
+  border-color: rgba(225, 29, 72, 0.55);
+  background: rgba(200, 29, 58, 0.12);
+  color: #fecdd3;
+}
+
 .contact__availability {
   display: inline-flex;
   align-items: center;
@@ -2803,6 +2857,16 @@
 
   .contact__actions .button {
     flex: 1 1 100%;
+  }
+
+  .contact__phone {
+    flex: 1 1 100%;
+  }
+
+  .contact__phone .button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 1rem;
   }
 
   .contact__availability {

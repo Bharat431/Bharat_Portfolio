@@ -160,19 +160,39 @@ export function Hero() {
       <div className="hero__shell">
         <div className="hero__copy">
           <p className="hero__eyebrow" data-hero-fade>
-            <span className="hero__greeting">Hello, I&apos;m</span>
+            <span className="hero__greeting">
+              <span className="fx-pewpew" role="img" aria-label="Hello, I'm">
+                <b aria-hidden="true" style={{ ["--i" as string]: 0 }}>H</b>
+                <b aria-hidden="true" style={{ ["--i" as string]: 1 }}>e</b>
+                <b aria-hidden="true" style={{ ["--i" as string]: 2 }}>l</b>
+                <b aria-hidden="true" style={{ ["--i" as string]: 3 }}>l</b>
+                <b aria-hidden="true" style={{ ["--i" as string]: 4 }}>o</b>
+                <b aria-hidden="true" style={{ ["--i" as string]: 5 }}>,</b>
+                <b aria-hidden="true" style={{ ["--i" as string]: 6 }}>{"\u00A0"}</b>
+                <b aria-hidden="true" style={{ ["--i" as string]: 7 }}>I</b>
+                <b aria-hidden="true" style={{ ["--i" as string]: 8 }}>&apos;</b>
+                <b aria-hidden="true" style={{ ["--i" as string]: 9 }}>m</b>
+              </span>
+            </span>
           </p>
 
           <h1 className="hero__name hero__title" aria-label={profile.name}>
-            <span className="hero__name-mask">
-              <span
+            <div className="hero__name-mask">
+              <div
                 className="hero__name-line hero__name-line--avendisk"
                 data-hero-line
                 data-text="BHARAT"
               >
-                BHARAT
-              </span>
-            </span>
+                <div className="fx-typehammer" role="img" aria-label="BHARAT">
+                  <b aria-hidden="true" style={{ ["--i" as string]: 0 }}>B</b>
+                  <b aria-hidden="true" style={{ ["--i" as string]: 1 }}>H</b>
+                  <b aria-hidden="true" style={{ ["--i" as string]: 2 }}>A</b>
+                  <b aria-hidden="true" style={{ ["--i" as string]: 3 }}>R</b>
+                  <b aria-hidden="true" style={{ ["--i" as string]: 4 }}>A</b>
+                  <b aria-hidden="true" style={{ ["--i" as string]: 5 }}>T</b>
+                </div>
+              </div>
+            </div>
             <span className="hero__name-dot" aria-hidden="true" />
           </h1>
 

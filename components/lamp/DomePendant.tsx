@@ -37,8 +37,11 @@ export default function DomePendant({ on, onToggle, shadeColor = "#2f555c" }: Pr
   // Keep the latest props readable inside the animation loop without restarting it.
   const onRef = useRef(on);
   const toggleRef = useRef(onToggle);
-  onRef.current = on;
-  toggleRef.current = onToggle;
+
+  useEffect(() => {
+    onRef.current = on;
+    toggleRef.current = onToggle;
+  }, [on, onToggle]);
 
   useEffect(() => {
     const el = svg.current!;

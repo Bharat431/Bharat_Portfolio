@@ -346,6 +346,217 @@ html[data-intro="complete"] .hero__word--light {
   text-shadow: 0 2px 22px rgba(0, 0, 0, 0.65);
 }
 
+/* Colour tokens — override to re-skin the effect:
+   --ink    main text colour (defaults to currentColor)
+   --ink-2  primary accent   --ink-3  secondary accent */
+.fx-pewpew {
+  --ink: currentColor;
+  --ink-2: #FF4FD8;
+  --ink-3: #4FF8FF;
+}
+
+/* 93 Pew-Pew — each letter fires in as a stretched laser bolt, flashes white
+   on impact with a spark, recoils and settles into a faint glow */
+.fx-pewpew {
+  font: 700 34px/1.1 "JetBrains Mono", monospace;
+  letter-spacing: .06em;
+  color: var(--ink);
+  display: inline-flex;
+}
+.fx-pewpew b {
+  position: relative;
+  font-weight: inherit;
+  font: inherit;
+  display: inline-block;
+  animation: fx-pewpew 3.2s infinite;
+  animation-delay: calc(var(--i) * .14s);
+}
+/* impact spark */
+.fx-pewpew b::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.5em;
+  height: 1.5em;
+  margin: -.75em 0 0 -.75em;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    #fff 0 7%,
+    var(--ink-3) 14%,
+    color-mix(in srgb, var(--ink-2) 50%, transparent) 26%,
+    transparent 46%);
+  opacity: 0;
+  pointer-events: none;
+  animation: fx-pewpew-spark 3.2s ease-out infinite;
+  animation-delay: calc(var(--i) * .14s);
+}
+@keyframes fx-pewpew {
+  0% {
+    opacity: 0;
+    transform: translateX(-170px) scale(4, .08);
+    color: #fff;
+    text-shadow: 0 0 4px var(--ink-3), 0 0 10px var(--ink-3);
+    animation-timing-function: linear;
+  }
+  2% { opacity: 1; animation-timing-function: linear; }
+  8% {
+    transform: translateX(0) scale(1.35, .7);
+    color: #fff;
+    text-shadow: 0 0 6px #fff, 0 0 16px var(--ink-3), 0 0 30px var(--ink-2);
+    animation-timing-function: cubic-bezier(.2, .8, .3, 1);
+  }
+  12% { transform: translateX(-6px) scale(.88, 1.14); }
+  17% { transform: translateX(2px) scale(1.04, .97); }
+  24%, 80% {
+    opacity: 1;
+    transform: none;
+    color: var(--ink);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--ink-3) 40%, transparent);
+  }
+  92%, 100% {
+    opacity: 0;
+    transform: translateX(18px);
+    text-shadow: none;
+  }
+}
+@keyframes fx-pewpew-spark {
+  0%, 7% { opacity: 0; transform: scale(0); }
+  8%     { opacity: 1; transform: scale(.45); }
+  20%    { opacity: 0; transform: scale(1.7); }
+  100%   { opacity: 0; transform: scale(1.7); }
+}
+
+/* Hero integration: preserve the effect motion but inherit hero typography. */
+.hero__greeting .fx-pewpew,
+.hero__name-line .fx-pewpew {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.hero__greeting .fx-pewpew b {
+  font-style: italic;
+}
+.hero__name-line .fx-pewpew b {
+  color: inherit;
+}
+
+/* Avoid conflicting with the old line-level glitch when pew-pew or the
+   type-hammer is active. */
+.hero__name-line:has(.fx-pewpew),
+.hero__name-line:has(.fx-typehammer),
+html[data-intro="complete"] .hero__name-line:has(.fx-pewpew),
+html[data-intro="complete"] .hero__name-line:has(.fx-typehammer) {
+  animation: none;
+}
+.hero__name-line:has(.fx-pewpew)::before,
+.hero__name-line:has(.fx-pewpew)::after,
+.hero__name-line:has(.fx-typehammer)::before,
+.hero__name-line:has(.fx-typehammer)::after {
+  display: none;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-pewpew b,
+  .fx-pewpew b::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Colour tokens — override to re-skin the effect:
+   --ink    main text colour (defaults to currentColor)
+   --ink-2  primary accent   --ink-3  secondary accent */
+.fx-typehammer {
+  --ink: currentColor;
+  --ink-2: #FF4FD8;
+  --ink-3: #4FF8FF;
+}
+
+/* 112 Type-Hammer — individual metal type blocks swing down and leave ink impressions */
+.fx-typehammer {
+  display: inline-flex;
+  gap: .04em;
+  font: 900 30px/1 'Courier New', monospace;
+  white-space: pre;
+  perspective: 600px;
+  padding: 12px 0 24px;
+}
+.fx-typehammer b {
+  position: relative;
+  display: inline-block;
+  padding: .2em .13em;
+  font-weight: inherit;
+  color: #21142b;
+  background: linear-gradient(135deg, var(--ink), color-mix(in srgb, var(--ink-3) 65%, #21142b));
+  border: 1px solid color-mix(in srgb, var(--ink) 65%, transparent);
+  border-radius: 3px 3px 0 0;
+  box-shadow: inset 0 2px 0 #ffffff77, 0 4px 0 #21142b;
+  transform-origin: center 140%;
+  animation: fx-typehammer-strike 4.6s cubic-bezier(.22,1,.36,1) infinite;
+  animation-delay: calc(var(--i) * .12s);
+}
+.fx-typehammer b::before {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 15px;
+  top: 100%;
+  left: calc(50% - 1.5px);
+  background: linear-gradient(90deg, var(--ink), #21142b);
+  z-index: -1;
+}
+.fx-typehammer b::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--ink-2);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: fx-typehammer-impact 4.6s ease-out infinite;
+  animation-delay: calc(var(--i) * .12s);
+}
+@keyframes fx-typehammer-strike {
+  0%, 8% { transform: rotateX(-78deg) translateY(8px); opacity: .25; }
+  18% { transform: rotateX(7deg) translateY(-2px); opacity: 1; }
+  24% { transform: rotateX(-12deg) translateY(2px); }
+  32%, 72% { transform: rotateX(0) translateY(0); opacity: 1; }
+  92%, 100% { transform: rotateX(-78deg) translateY(8px); opacity: .25; }
+}
+@keyframes fx-typehammer-impact {
+  0%, 16% { transform: scale(.65); opacity: 0; }
+  19% { transform: scale(.8); opacity: .7; }
+  34%, 100% { transform: scale(1.65); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-typehammer b, .fx-typehammer b::after { animation: none; }
+  .fx-typehammer b { transform: none; opacity: 1; }
+}
+
+/* Hero integration: the hammered name inherits the hero display type while the
+   effect's motion, timing and accent tokens stay untouched. */
+.hero__name-line .fx-typehammer {
+  --ink: #ffffff;
+  font: inherit;
+  letter-spacing: inherit;
+  gap: .02em;
+}
+.hero__name-line .fx-typehammer b {
+  font: inherit;
+  letter-spacing: inherit;
+  text-shadow: none;
+}
+@media (max-width: 520px) {
+  .hero__name-line .fx-typehammer {
+    gap: 0;
+  }
+  .hero__name-line .fx-typehammer b {
+    padding-inline: .08em;
+  }
+}
+
 .hero__name {
   display: flex;
   width: fit-content;
@@ -354,7 +565,7 @@ html[data-intro="complete"] .hero__word--light {
   color: #ffffff;
   font-family: var(--font-oxanium), "Arial Narrow", "Roboto Condensed",
     "Helvetica Neue", "Franklin Gothic Heavy", Arial, sans-serif;
-  font-size: clamp(2.95rem, 7.4vw, 7.1rem);
+  font-size: clamp(2.25rem, 5.35vw, 5.2rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 0.82;
@@ -1008,7 +1219,7 @@ html[data-intro="complete"] .hero__name-line::after {
   }
 
   .hero__name {
-    font-size: clamp(3.3rem, 9.2vw, 6.1rem);
+    font-size: clamp(2.6rem, 7.05vw, 4.6rem);
   }
 }
 
@@ -1044,7 +1255,7 @@ html[data-intro="complete"] .hero__name-line::after {
   }
 
   .hero__name {
-    font-size: clamp(2.8rem, 10.4vw, 4.6rem);
+    font-size: clamp(2.15rem, 8vw, 3.52rem);
   }
 
   .hero__word-wrap {
@@ -1083,7 +1294,7 @@ html[data-intro="complete"] .hero__name-line::after {
   }
 
   .hero__name {
-    font-size: clamp(2.45rem, 11.6vw, 3.65rem);
+    font-size: clamp(1.95rem, 8.85vw, 2.78rem);
   }
 
   .hero__role-label {
@@ -1134,7 +1345,7 @@ html[data-intro="complete"] .hero__name-line::after {
   }
 
   .hero__name {
-    font-size: clamp(3.2rem, 8.1vw, 6.5rem);
+    font-size: clamp(2.55rem, 5.9vw, 5rem);
   }
 
   .hero__word-wrap {

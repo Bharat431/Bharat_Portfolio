@@ -1,6 +1,15 @@
 "use client";
 
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Github,
+  Linkedin,
+  Mail,
+  Phone,
+} from "lucide-react";
 import SmartLockBeam from "@/components/flashlight/SmartLockBeam";
 import { BackToTop } from "@/components/ui/back-to-top";
 import { useRole } from "@/components/providers/role-context";
@@ -17,6 +26,35 @@ export function Contact() {
       ? `mailto:?subject=`
       : profile.linkedin;
   const primaryExternal = viewRole !== "client";
+
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimer.current) window.clearTimeout(copyTimer.current);
+    };
+  }, []);
+
+  const copyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.phone);
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = profile.phone;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      document.execCommand("copy");
+      document.body.removeChild(field);
+    }
+
+    setCopied(true);
+    if (copyTimer.current) window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <SmartLockBeam>
@@ -100,6 +138,32 @@ export function Contact() {
               <span>{viewRole === "client" ? "See GitHub" : profile.email}</span>
               <ArrowUpRight size={16} strokeWidth={1.8} />
             </a>
+            <div className="contact__phone" data-reveal>
+              <a
+                href={`tel:${profile.phoneHref}`}
+                className="button button--ghost button--large"
+                data-lock={`CALL ${profile.phone}`}
+                aria-label={`Call ${profile.phone}`}
+              >
+                <Phone size={17} strokeWidth={1.7} />
+                <span>{profile.phone}</span>
+              </a>
+              <button
+                type="button"
+                className="contact__phone-copy"
+                onClick={copyPhone}
+                data-lock={copied ? "NUMBER COPIED" : "COPY NUMBER"}
+                data-copied={copied}
+                aria-label={copied ? "Phone number copied" : "Copy phone number"}
+              >
+                {copied ? (
+                  <Check size={16} strokeWidth={2.2} />
+                ) : (
+                  <Copy size={16} strokeWidth={1.8} />
+                )}
+                <span>{copied ? "Copied" : "Copy"}</span>
+              </button>
+            </div>
             <span className="contact__availability" data-reveal>
               <span className="status-pill__dot" aria-hidden="true" />
               {view.contactAvailability}

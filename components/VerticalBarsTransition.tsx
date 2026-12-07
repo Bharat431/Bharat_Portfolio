@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 
 const BAR_COUNT = 16;
-const BAR_FILL = "#c7dd07";
+const BAR_FILL = "#e2eafc";
 const INK = "#000000";
 
 type VerticalBarsTransitionProps = {

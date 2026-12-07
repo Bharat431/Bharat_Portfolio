@@ -8,12 +8,14 @@ export const profile = {
   availability: "Open to AI & Full-Stack roles",
   location: "Pune, India",
   email: "more2012b@gmail.com",
+  phone: "+91 9359612758",
+  phoneHref: "+919359612758",
   github: "https://github.com/Bharat431",
   linkedin: "https://www.linkedin.com/in/bharat-more22",
 } as const;
 
 export const navLinks = [
-  { index: "01", label: "About", href: "#about" },
+  { index: "01", label: "About", href: "#top" },
   { index: "02", label: "Project", href: "#work" },
   { index: "03", label: "Capabilities", href: "#capabilities" },
   { index: "04", label: "Trajectory", href: "#about" },

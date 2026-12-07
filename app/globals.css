@@ -1529,16 +1529,6 @@ body::after {
   line-height: 0.98;
 }
 
-@font-face {
-  font-family: "Deltha";
-  src:
-    local("Deltha"),
-    url("/fonts/Deltha.woff2") format("woff2"),
-    url("/fonts/Deltha.otf") format("opentype"),
-    url("/fonts/Deltha.ttf") format("truetype");
-  font-display: swap;
-}
-
 /* Capabilities title equalizer (pure CSS). */
 .section-heading__title .fx-equalizer {
   --ink: currentColor;
@@ -1570,11 +1560,6 @@ body::after {
   --ink: #E5484D;
   --ink-2: #FF4FD8;
   --ink-3: #4FF8FF;
-}
-
-.fx-equalizer__word--deltha {
-  font-family: "Deltha", var(--display);
-  letter-spacing: 0.01em;
 }
 
 .fx-equalizer b {
@@ -1733,8 +1718,7 @@ body::after {
 }
 
 .section__ghost--work {
-  top: 2.5rem;
-  right: -1rem;
+  display: none;
 }
 
 .section__ghost--capabilities {

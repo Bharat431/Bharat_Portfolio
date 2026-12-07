@@ -5,14 +5,12 @@ import { SeamTransition } from "@/components/effects/seam-transition";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { TechStackLazy } from "@/components/sections/tech-stack-lazy";
 import { useRole } from "@/components/providers/role-context";
-import { capabilities } from "@/lib/data";
 import { getRoleView, roleViewContent } from "@/lib/roles";
 import { scrollToTarget } from "@/lib/scroll";
 
 type EqualizerWord = {
   text: string;
   accent?: boolean;
-  font?: "deltha";
 };
 
 function EqualizerTitle({
@@ -42,7 +40,6 @@ function EqualizerTitle({
             className={[
               "fx-equalizer__word",
               word.accent ? "fx-equalizer__word--accent" : "",
-              word.font ? `fx-equalizer__word--${word.font}` : "",
             ]
               .filter(Boolean)
               .join(" ")}
@@ -153,7 +150,7 @@ export function Capabilities() {
                   { text: "Built" },
                   { text: "for" },
                   { text: "real" },
-                  { text: "business", accent: true, font: "deltha" },
+                  { text: "business", accent: true },
                   { text: "outcomes." },
                 ]}
               />
