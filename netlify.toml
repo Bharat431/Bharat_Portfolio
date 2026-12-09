@@ -1,0 +1,13 @@
+# Netlify configuration for this Next.js portfolio.
+#
+# Netlify auto-detects Next.js and installs the OpenNext adapter at build time,
+# so the adapter version is intentionally not pinned here. This file only makes
+# the build command, publish directory, and Node version explicit.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 requires Node.js >= 20.9. Node 22 is the active LTS on Netlify.
+  NODE_VERSION = "22"

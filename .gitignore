@@ -6,6 +6,9 @@ out
 next-env.d.ts
 .DS_Store
 
+# Netlify CLI local state
+.netlify
+
 # Environment files (never commit real secrets; keep safe templates only)
 .env
 .env.*
